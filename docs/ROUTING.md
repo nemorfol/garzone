@@ -1,62 +1,66 @@
-# Routing — a chi si affida ogni lavoro
+# Routing — who does each piece of work
 
-Un solo principio, applicato a due piani: **decide una tabella sui fatti, non un modello; le linee rosse le impone un meccanismo; chi esegue non si verifica da solo.**
+One principle, applied on two levels: **a table of facts decides, not a model; red lines are enforced by a mechanism; whoever does the work does not verify it.**
 
-## 1. Sviluppo
+Identifiers in the scripts are in Italian: `regia` = orchestration, `regole` = rules, `instrada` = route, `linea-rossa` = red line, `governo` = governance, `nucleo` = core, `con-contratto` / `senza-contratto` = with / without a contract test.
 
-### Chi esegue
+## 1. Development
+
+### Who does the work
 
 ```bash
-node scripts/regia/instrada.mjs cad/pinza.py                  # senza test: lane opus
-node scripts/regia/instrada.mjs firmware/base/motori.cpp      # nucleo: lane opus
-node scripts/regia/instrada.mjs --azione flash-robot          # linea rossa: sessione
+node scripts/regia/instrada.mjs cad/pinza.py                  # no test: Opus lane
+node scripts/regia/instrada.mjs firmware/base/motori.cpp      # core: Opus lane
+node scripts/regia/instrada.mjs --azione flash-robot          # red line: session
 ```
 
-Vince la prima regola di `scripts/regia/regole.json › routing` che corrisponde:
+The first matching rule in `scripts/regia/regole.json › routing` wins:
 
-| Regola | Quando | Chi |
+| Rule | When | Who |
 |---|---|---|
-| linea-rossa | `firmware/sicurezza/`, `config/limiti/`; azioni `flash-robot`, `moto-reale`, `push`, `pubblica` | sessione di regia + OK dell'utente |
-| governo | `scripts/regia/`, `.githooks/`, `.claude/`, `CLAUDE.md`, questo file, licenze | sessione di regia |
-| nucleo | `firmware/`, `ros/src/*_control/`, `cervello/validatore/`, `config/skill.json` | lane Opus (disegno Fable) |
-| con-contratto | ogni file toccato ha un suo test | lane Haiku o LOCAL, un modulo per lane |
-| senza-contratto | il resto | lane Opus, oppure prima si scrive il test |
+| linea-rossa | `firmware/sicurezza/`, `config/limiti/`; actions `flash-robot`, `moto-reale`, `push`, `pubblica` | orchestrating session + the user's OK |
+| governo | `scripts/regia/`, `.githooks/`, `.claude/`, `CLAUDE.md`, this file, licences | orchestrating session |
+| nucleo | `firmware/`, `ros/src/*_control/`, `cervello/validatore/`, `config/skill.json` | Opus lane (design by Fable) |
+| con-contratto | every touched file has its own test | Haiku or LOCAL lane, one module per lane |
+| senza-contratto | everything else | Opus lane, or write the test first |
 
-**Contratto** = sotto `test/` esiste `<nome>*.test.(js|mjs|ts)` o `test_<nome>*.py` per ogni file toccato, oppure chi chiama passa `--test`.
+**Contract** = under `test/` there is a `<name>*.test.(js|mjs|ts)` or `test_<name>*.py` for every touched file, or the caller passes `--test`.
 
-### Tier
+A **lane** is a sub-agent working on one bounded task; the **orchestrating session** is the main session that talks to the user.
 
-| Tier | Modello | Per cosa |
+### Tiers
+
+| Tier | Model | For what |
 |---|---|---|
-| LOCAL | modello locale sulla workstation (llama-server) | trasformazioni con test a valle, ricognizioni, bozze. Non decide mai |
-| ECO | Haiku | lavori meccanici con contratto |
-| STD | Sonnet | verifica di una lane, sessione ordinaria |
-| HIGH | Opus | nucleo, lavori senza contratto, regia |
-| MAX | Fable | architettura, audit, analisi dei rischi |
+| LOCAL | local model on the workstation (llama-server) | transformations with a test downstream, surveys, drafts. It never decides |
+| ECO | Haiku | mechanical work with a contract |
+| STD | Sonnet | verifying a lane, ordinary sessions |
+| HIGH | Opus | core, work without a contract, orchestration |
+| MAX | Fable | architecture, audits, risk analysis |
 
-### Regole
+### Rules
 
-1. **Salire**: due tentativi falliti, o il lavoro tocca più aree del previsto → ci si ferma e si sale di un tier, o si riporta all'utente.
-2. **Chi scrive non verifica**: la patch di una lane la prova un modello diverso o un test.
-3. **Il padre rilegge gli artefatti**: verde o rosso si legge dall'uscita del test, non dal riassunto di chi l'ha lanciato.
-4. **Mai delegare a pari tier**: si delega verso il basso o non si delega.
-5. **Una lane alla volta** (`tetti.totale`), salvo richiesta esplicita dell'utente.
-6. **Prima uno script**: un lavoro meccanico rifatto due volte diventa uno script in `scripts/`.
+1. **Escalate**: two failed attempts, or the work touches more areas than expected → stop and go up one tier, or report to the user.
+2. **Whoever writes does not verify**: a lane's patch is checked by a different model or by a test.
+3. **The parent re-reads the artefacts**: pass or fail is read from the test output, not from the summary of whoever ran it.
+4. **Never delegate to the same tier**: delegate downwards or not at all.
+5. **One lane at a time** (`tetti.totale`), unless the user explicitly asks otherwise.
+6. **Script first**: mechanical work done twice becomes a script in `scripts/`.
 
-## 2. Runtime — cosa fa il robot
+## 2. Runtime — what the robot does
 
-Da realizzare dalla fase F1; qui il disegno che il codice dovrà rispettare.
+To be built from phase F1; this is the design the code will have to respect.
 
-| Livello | Chi decide | Dove |
+| Level | Who decides | Where |
 |---|---|---|
-| L0 Riflessi | firmware: arresto, limiti, watchdog. Nessuna AI | microcontrollore |
-| L1 Controllo | algoritmi classici: SLAM, navigazione, cinematica | computer di bordo |
-| L2 Percezione | modelli piccoli: oggetti, persone, voce | bordo o workstation |
-| L3 Pianificazione | LLM/VLM locale, solo chiamate a skill | workstation in LAN |
+| L0 Reflexes | firmware: stop, limits, watchdog. No AI | microcontroller |
+| L1 Control | classical algorithms: SLAM, navigation, kinematics | on-board computer |
+| L2 Perception | small models: objects, people, voice | on board or workstation |
+| L3 Planning | local LLM/VLM, skill calls only | workstation on the LAN |
 
-- **Tabella delle skill** (`config/skill.json`): per ogni skill la classe di rischio, le precondizioni, i limiti. Un validatore deterministico accetta o rifiuta ogni chiamata del modello.
-- **Il tier più basso che basta**: un comando fisso non passa dal modello linguistico.
-- **Verifica indipendente**: l'esito di una skill lo conferma un sensore, non il resoconto del modello.
-- **Escalation**: due fallimenti → stop e richiesta all'umano (voce o teleoperazione).
-- **Rete o workstation assenti**: il robot resta sicuro da solo (L0–L1 a bordo) e passa in modalità ridotta. Nessun ripiego sul cloud.
-- **Nessun anello reattivo chiuso via Wi-Fi**: ciò che deve reagire in fretta gira a bordo.
+- **Skill table** (`config/skill.json`): for each skill its risk class, preconditions and limits. A deterministic validator accepts or rejects every call the model makes.
+- **The lowest tier that is enough**: a fixed command does not go through the language model.
+- **Independent verification**: the outcome of a skill is confirmed by a sensor, not by the model's report.
+- **Escalation**: two failures → stop and ask the human (voice or teleoperation).
+- **Network or workstation missing**: the robot stays safe on its own (L0–L1 on board) and drops to a reduced mode. No fallback to the cloud.
+- **No reactive loop closed over Wi-Fi**: whatever must react quickly runs on board.

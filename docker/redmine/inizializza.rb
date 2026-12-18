@@ -53,7 +53,7 @@ unless progetto
     identifier: 'garzone',
     is_public: false,
     description: 'Robot domestico di assistenza, non umanoide, guidato da modelli AI locali. ' \
-                 'Base mobile + colonna verticale + braccio leggero. Piano: docs/PIANO.md nel repository.'
+                 'Base mobile + colonna verticale + braccio leggero. Piano: docs/PLAN.md nel repository.'
   )
   progetto.enabled_module_names = %w[issue_tracking time_tracking wiki documents files gantt calendar]
   progetto.trackers = Tracker.all
@@ -85,13 +85,13 @@ priorita = IssuePriority.default || IssuePriority.active.first
 # [fase, categoria, tracker, oggetto, descrizione, fatto, campi]
 attivita = [
   ['F0 Fondamenta', 'Gestione', funzione, 'Repository git, licenze e .gitignore', 'Apache-2.0 (codice), CERN-OHL-P v2 (hardware), CC BY 4.0 (documenti).', true],
-  ['F0 Fondamenta', 'Gestione', funzione, 'Regia portata da knex: regole, hook, guardie, test', 'scripts/regia/regole.json + hook di strumento + pre-commit. Doc: docs/REGIA.md.', true],
+  ['F0 Fondamenta', 'Gestione', funzione, 'Regia portata da knex: regole, hook, guardie, test', 'scripts/regia/regole.json + hook di strumento + pre-commit. Doc: docs/GOVERNANCE.md.', true],
   ['F0 Fondamenta', 'Gestione', funzione, 'Redmine locale in Docker', 'docker/redmine/. Backup: docker/redmine/backup.sh.', true],
   ['F0 Fondamenta', 'Gestione', funzione, 'Pubblicazione del repository su GitHub', 'Scegliere account e indirizzo e-mail dei commit; primo push con OK esplicito.', false],
   ['F0 Fondamenta', 'Gestione', funzione, 'Voce MCP per il Redmine locale', 'Seconda voce MCP distinta da quella aziendale, con la chiave in docker/redmine/.env.', false],
   ['F0 Fondamenta', 'Gestione', funzione, 'Requisiti e casi d\'uso', 'docs/REQUISITI.md: scenari domestici, anziani, carichi; cosa resta fuori perimetro.', false],
   ['F0 Fondamenta', 'Sicurezza', funzione, 'Analisi dei rischi', 'ISO 13482 come guida di progetto. Pericoli, misure, limiti di forza e velocita\'.', false],
-  ['F0 Fondamenta', 'Acquisti', funzione, 'Distinta base verificata con prezzi', 'docs/DISTINTA.md con fonti e tre scenari di costo.', false],
+  ['F0 Fondamenta', 'Acquisti', funzione, 'Distinta base verificata con prezzi', 'docs/BOM.md con fonti e tre scenari di costo.', false],
   ['F0 Fondamenta', 'Acquisti', funzione, 'Stampa 3D: stampante o servizio', 'Nessuna stampante disponibile: decidere tra acquisto e servizi di stampa.', false],
   ['F1 Simulazione', 'Software', funzione, 'Ambiente ROS 2 sulla workstation (Docker/WSL2)', 'Distro LTS da fissare dopo la verifica dei pacchetti Nav2, slam_toolbox, MoveIt.', false],
   ['F1 Simulazione', 'Meccanica', funzione, 'URDF del robot: base, colonna, braccio', 'Generato dal CAD come codice (cad/), una sola fonte per meccanica e simulazione.', false],

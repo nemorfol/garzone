@@ -30,13 +30,13 @@ describe('regia: valutaComando (sessione di regia)', () => {
     ['git add -A', 'nega', 'commit-tutto'],
     ['git add .', 'nega', 'commit-tutto'],
     ['git add --all && git commit -m x', 'nega', 'commit-tutto'],
-    ['git add ./docs/PIANO.md', 'consenti', null],
+    ['git add ./docs/PLAN.md', 'consenti', null],
     ['git commit --no-verify -m "x"', 'nega', 'salta-hook'],
     ['git reset --hard HEAD~1', 'chiedi', 'reset-distruttivo'],
     ['git clean -fd', 'chiedi', 'reset-distruttivo'],
     ['git checkout -- ros/src/x.py', 'chiedi', 'reset-distruttivo'],
-    ['git restore docs/PIANO.md', 'chiedi', 'reset-distruttivo'],
-    ['git restore --staged docs/PIANO.md', 'consenti', null],
+    ['git restore docs/PLAN.md', 'chiedi', 'reset-distruttivo'],
+    ['git restore --staged docs/PLAN.md', 'consenti', null],
     ['gh repo create garzone --public', 'chiedi', 'github-repo'],
     ['gh repo edit --visibility public', 'chiedi', 'github-repo'],
     ['gh repo view', 'consenti', null],
@@ -112,7 +112,7 @@ describe('regia: valutaFile', () => {
     ['docs/ROUTING.md', 'consenti', 'nega'],
     ['LICENSE', 'consenti', 'nega'],
     ['LICENSES/CC-BY-4.0.txt', 'consenti', 'nega'],
-    ['docs/PIANO.md', 'consenti', 'consenti'],
+    ['docs/PLAN.md', 'consenti', 'consenti'],
   ];
   for (const [percorso, sessione, lane] of casi) {
     it(`${percorso}: sessione ${sessione}, lane ${lane}`, () => {
@@ -140,7 +140,7 @@ describe('regia: instrada', () => {
     [{ percorsi: ['cad/pinza.py'], haTest: false }, 'senza-contratto', 'lane', 'opus'],
     [{ percorsi: ['ros/src/garzone_nav/nav.py'], haTest: true }, 'con-contratto', 'lane', 'haiku'],
     [{ percorsi: ['ros/src/garzone_nav/nav.py', 'firmware/sicurezza/x.cpp'], haTest: true }, 'linea-rossa', 'sessione', null],
-    [{ percorsi: ['docs/PIANO.md'] }, 'senza-contratto', 'lane', 'opus'],
+    [{ percorsi: ['docs/PLAN.md'] }, 'senza-contratto', 'lane', 'opus'],
   ];
   for (const [fatti, id, chi, modello] of casi) {
     it(`${JSON.stringify(fatti)} → ${id}`, () => {
@@ -154,11 +154,11 @@ describe('regia: instrada', () => {
 
 describe('regia: pianoCommit', () => {
   it('file vietati per prefisso', () => {
-    assert.deepEqual(m.pianoCommit(regole, ['tmp/x.log', 'privato/mappa.pgm', 'docs/PIANO.md']).vietati, ['tmp/x.log', 'privato/mappa.pgm']);
+    assert.deepEqual(m.pianoCommit(regole, ['tmp/x.log', 'privato/mappa.pgm', 'docs/PLAN.md']).vietati, ['tmp/x.log', 'privato/mappa.pgm']);
   });
   it('segreti sempre, links sui .md, regia sui file di regia', () => {
     assert.deepEqual(m.pianoCommit(regole, ['cad/pinza.py']).guardie, ['segreti']);
-    assert.deepEqual(m.pianoCommit(regole, ['docs/PIANO.md']).guardie, ['segreti', 'links']);
+    assert.deepEqual(m.pianoCommit(regole, ['docs/PLAN.md']).guardie, ['segreti', 'links']);
     assert.deepEqual(m.pianoCommit(regole, ['scripts/regia/regole.json']).guardie, ['segreti', 'regia']);
     assert.deepEqual(m.pianoCommit(regole, ['test/unit/regiaRegole.test.mjs', 'README.md']).guardie, ['segreti', 'links', 'regia']);
   });
@@ -167,6 +167,6 @@ describe('regia: pianoCommit', () => {
 describe('regia: normalizzaPercorso', () => {
   it('rende relativo alla radice e usa le barre in avanti', () => {
     assert.equal(m.normalizzaPercorso('E:\\sviluppo\\airobot\\cad\\pinza.py', 'E:\\sviluppo\\airobot'), 'cad/pinza.py');
-    assert.equal(m.normalizzaPercorso('./docs/PIANO.md'), 'docs/PIANO.md');
+    assert.equal(m.normalizzaPercorso('./docs/PLAN.md'), 'docs/PLAN.md');
   });
 });

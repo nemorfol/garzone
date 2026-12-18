@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" width="1280" height="480" role="img" aria-labelledby="t d">
+  <title id="t">Garzone — an open-source home assistant robot</title>
+  <desc id="d">Concept illustration: a wheeled mobile base with a vertical lift column and a light arm with a gripper, holding a cup next to a table.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1b2a"/>
+      <stop offset="1" stop-color="#16324a"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f1ea"/>
+      <stop offset="1" stop-color="#d9d4c7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb454" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#ffb454" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="480" rx="24" fill="url(#bg)"/>
+
+  <!-- pavimento -->
+  <ellipse cx="930" cy="250" rx="330" ry="230" fill="url(#glow)"/>
+  <line x1="640" y1="404" x2="1232" y2="404" stroke="#3d5a73" stroke-width="2" stroke-linecap="round"/>
+  <g stroke="#27435a" stroke-width="1.5" stroke-linecap="round">
+    <line x1="700" y1="420" x2="1180" y2="420"/>
+    <line x1="760" y1="436" x2="1120" y2="436"/>
+  </g>
+
+  <!-- tavolo -->
+  <g fill="none" stroke="#6f8ba3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="1040" y1="268" x2="1210" y2="268"/>
+    <line x1="1066" y1="268" x2="1066" y2="402"/>
+    <line x1="1184" y1="268" x2="1184" y2="402"/>
+  </g>
+
+  <!-- raggio del lidar -->
+  <g stroke="#ffb454" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 9" opacity="0.75">
+    <line x1="842" y1="338" x2="700" y2="318"/>
+    <line x1="842" y1="338" x2="690" y2="344"/>
+    <line x1="842" y1="338" x2="704" y2="372"/>
+  </g>
+
+  <!-- base mobile -->
+  <rect x="772" y="346" width="196" height="42" rx="16" fill="url(#body)"/>
+  <rect x="790" y="358" width="60" height="8" rx="4" fill="#0d1b2a" opacity="0.28"/>
+  <circle cx="812" cy="390" r="15" fill="#0d1b2a" stroke="#f4f1ea" stroke-width="5"/>
+  <circle cx="928" cy="390" r="15" fill="#0d1b2a" stroke="#f4f1ea" stroke-width="5"/>
+  <rect x="826" y="330" width="34" height="16" rx="6" fill="#ffb454"/>
+
+  <!-- colonna -->
+  <rect x="888" y="96" width="24" height="252" rx="8" fill="url(#body)"/>
+  <rect x="897" y="112" width="6" height="220" rx="3" fill="#0d1b2a" opacity="0.22"/>
+  <!-- testa con camera -->
+  <rect x="872" y="72" width="56" height="30" rx="12" fill="url(#body)"/>
+  <circle cx="914" cy="87" r="6.5" fill="#0d1b2a"/>
+  <circle cx="914" cy="87" r="2.5" fill="#ffb454"/>
+
+  <!-- carrello e braccio -->
+  <rect x="880" y="200" width="40" height="38" rx="9" fill="#ffb454"/>
+  <g fill="none" stroke="#f4f1ea" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="914,219 982,172 1056,214"/>
+  </g>
+  <circle cx="982" cy="172" r="10" fill="#0d1b2a" stroke="#ffb454" stroke-width="4"/>
+  <circle cx="914" cy="219" r="8" fill="#0d1b2a"/>
+  <!-- pinza -->
+  <g fill="none" stroke="#f4f1ea" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="1060,206 1076,204 1076,226"/>
+    <polyline points="1060,222 1066,236"/>
+  </g>
+  <!-- tazza -->
+  <rect x="1084" y="230" width="30" height="36" rx="5" fill="#ffb454"/>
+  <path d="M1114 240 q14 0 14 9 q0 9 -14 9" fill="none" stroke="#ffb454" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- testo -->
+  <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="72" y="136" font-size="20" font-weight="600" letter-spacing="3" fill="#ffb454">OPEN HARDWARE · OPEN SOFTWARE</text>
+    <text x="68" y="232" font-size="104" font-weight="800" fill="#f4f1ea">Garzone</text>
+    <text x="72" y="286" font-size="29" fill="#c9d6e2">A home assistant robot that is not a humanoid.</text>
+    <text x="72" y="326" font-size="29" fill="#c9d6e2">Local AI only — nothing leaves your home.</text>
+
+    <g font-size="17" font-weight="600" fill="#f4f1ea">
+      <rect x="72" y="366" width="142" height="38" rx="19" fill="none" stroke="#5f7d97" stroke-width="1.5"/>
+      <text x="143" y="391" text-anchor="middle">Mobile base</text>
+      <rect x="226" y="366" width="136" height="38" rx="19" fill="none" stroke="#5f7d97" stroke-width="1.5"/>
+      <text x="294" y="391" text-anchor="middle">Lift column</text>
+      <rect x="374" y="366" width="122" height="38" rx="19" fill="none" stroke="#5f7d97" stroke-width="1.5"/>
+      <text x="435" y="391" text-anchor="middle">Light arm</text>
+    </g>
+    <text x="1232" y="456" font-size="14" text-anchor="end" fill="#7f9bb3">concept illustration — no hardware built yet</text>
+  </g>
+</svg>
