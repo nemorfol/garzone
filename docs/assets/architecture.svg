@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-labelledby="t d">
+  <title id="t">Garzone control architecture</title>
+  <desc id="d">Three tiers. Workstation on the home LAN: L3 planning with a local LLM or VLM, and L4 learned manipulation. On-board computer: a deterministic validator that accepts or rejects every skill call, L2 perception and L1 control. Microcontroller: L0 reflexes with no AI, which drive the motors.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ffb454"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" rx="18" fill="#0d1b2a"/>
+  <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+
+    <!-- livelli -->
+    <g fill="#13283c" stroke="#3d5a73" stroke-width="1.5">
+      <rect x="30" y="28" width="940" height="140" rx="14"/>
+      <rect x="30" y="196" width="940" height="196" rx="14"/>
+      <rect x="30" y="420" width="700" height="112" rx="14"/>
+    </g>
+    <g font-size="14" font-weight="600" letter-spacing="2" fill="#ffb454">
+      <text x="52" y="56">WORKSTATION ON THE HOME LAN</text>
+      <text x="52" y="224">ON-BOARD COMPUTER</text>
+      <text x="52" y="448">MICROCONTROLLER</text>
+    </g>
+
+    <!-- riquadri -->
+    <g fill="#f4f1ea">
+      <rect x="60" y="74" width="410" height="72" rx="10"/>
+      <rect x="530" y="74" width="410" height="72" rx="10"/>
+      <rect x="530" y="298" width="410" height="72" rx="10"/>
+      <rect x="60" y="298" width="410" height="72" rx="10"/>
+      <rect x="60" y="462" width="640" height="52" rx="10"/>
+    </g>
+    <rect x="250" y="238" width="500" height="40" rx="10" fill="#ffb454"/>
+    <rect x="790" y="462" width="150" height="52" rx="10" fill="none" stroke="#f4f1ea" stroke-width="2"/>
+
+    <g fill="#0d1b2a" text-anchor="middle">
+      <g font-size="18" font-weight="700">
+        <text x="265" y="104">L3 · Planning</text>
+        <text x="735" y="104">L4 · Learned manipulation</text>
+        <text x="735" y="328">L1 · Control</text>
+        <text x="265" y="328">L2 · Perception</text>
+      </g>
+      <g font-size="14.5">
+        <text x="265" y="128">local LLM / VLM — may only call skills</text>
+        <text x="735" y="128">imitation policies</text>
+        <text x="735" y="352">SLAM, navigation, kinematics (ROS 2)</text>
+        <text x="265" y="352">objects, people, voice</text>
+      </g>
+      <text x="500" y="264" font-size="16" font-weight="700">Deterministic validator — accepts or rejects every skill call</text>
+      <text x="380" y="494" font-size="16"><tspan font-weight="700" font-size="18">L0 · Reflexes</tspan>  emergency stop, limits, watchdog — no AI</text>
+    </g>
+    <text x="865" y="494" font-size="18" font-weight="700" fill="#f4f1ea" text-anchor="middle">Motors</text>
+
+    <!-- frecce -->
+    <g fill="none" stroke="#ffb454" stroke-width="2.5" marker-end="url(#a)">
+      <path d="M300 146 L300 236"/>
+      <path d="M700 146 L700 236"/>
+      <path d="M700 278 L700 296"/>
+      <path d="M470 334 L528 334"/>
+      <path d="M640 370 L640 460"/>
+      <path d="M700 488 L788 488"/>
+    </g>
+  </g>
+</svg>

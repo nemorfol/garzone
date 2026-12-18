@@ -33,27 +33,9 @@ A wheeled differential-drive base, a vertical lift column, and one light arm wit
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    subgraph WS["Workstation on the home LAN"]
-        L3["L3 · Planning<br/>local LLM / VLM — may only call skills"]
-        L4["L4 · Learned manipulation<br/>imitation policies"]
-    end
-    subgraph OB["On-board computer"]
-        V["Deterministic validator<br/>accepts or rejects every skill call"]
-        L2["L2 · Perception<br/>objects, people, voice"]
-        L1["L1 · Control<br/>SLAM, navigation, kinematics (ROS 2)"]
-    end
-    subgraph MCU["Microcontroller"]
-        L0["L0 · Reflexes<br/>emergency stop, limits, watchdog — no AI"]
-    end
-    L3 --> V
-    L4 --> V
-    V --> L1
-    L2 --> L1
-    L1 --> L0
-    L0 --> M["Motors"]
-```
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="Control architecture: planning and learned manipulation on the workstation; validator, perception and control on board; reflexes on the microcontroller" width="100%">
+</p>
 
 Three rules hold the design together:
 
