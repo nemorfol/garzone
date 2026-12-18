@@ -1,0 +1,9 @@
+#!/bin/sh
+# Asks the local Redmine to read the new commit, so "refs #N" / "fixes #N" take effect at once.
+# Never blocks: if Redmine is down or the key is missing, nothing happens.
+ENV_FILE="$(git rev-parse --show-toplevel)/docker/redmine/.env"
+[ -f "$ENV_FILE" ] || exit 0
+KEY=$(sed -n 's/^REDMINE_SYS_KEY=//p' "$ENV_FILE" | tr -d '\r')
+[ -n "$KEY" ] || exit 0
+curl -s -m 5 -o /dev/null "http://localhost:3080/sys/fetch_changesets?id=garzone&key=$KEY" || true
+exit 0
