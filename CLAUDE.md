@@ -36,3 +36,5 @@ docker compose -f docker/redmine/docker-compose.yml up -d   # local Redmine: htt
 ## Project management
 
 **Local** Redmine (`http://localhost:3080`, project `garzone`), MCP server `redmine-garzone`. The MCP server `redmine` without a suffix is another instance, unrelated to this project: do not use it here.
+
+Redmine reads this git repository (read-only mount, `docker/redmine/link_git.rb`). A commit message that contains `refs #12` is linked to issue 12; `fixes #12` also closes it. The numbers are Redmine issue numbers, not GitHub ones.

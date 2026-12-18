@@ -1,7 +1,10 @@
-# Redmine locale del progetto (gestione attivita', acquisti, fasi). Solo su questa macchina: http://localhost:3080
-# Avvio:   docker compose -f docker/redmine/docker-compose.yml up -d
-# Segreti: docker/redmine/.env (mai in commit; modello in .env.example)
+# Local Redmine for the project (tasks, purchases, phases). This machine only: http://localhost:3080
+# Start:   docker compose -f docker/redmine/docker-compose.yml up -d
+# Secrets: docker/redmine/.env (never committed; template in .env.example)
 # Backup:  bash docker/redmine/backup.sh
+# Git:     the repository is mounted read-only, so commits show up in Redmine
+#          and "refs #12" / "fixes #12" in a commit message link to the issue.
+#          One-time setup: docker/redmine/link_git.rb
 name: airobot-redmine
 
 services:
@@ -34,8 +37,13 @@ services:
       REDMINE_DB_USERNAME: redmine
       REDMINE_DB_PASSWORD: ${REDMINE_DB_PASSWORD}
       REDMINE_SECRET_KEY_BASE: ${REDMINE_SECRET_KEY_BASE}
+      # the mounted repository belongs to another user: tell git it is safe to read
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: /repos/garzone.git
     volumes:
       - files:/usr/src/redmine/files
+      - ../../.git:/repos/garzone.git:ro
 
 volumes:
   pgdata:
