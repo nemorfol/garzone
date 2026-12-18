@@ -1,0 +1,41 @@
+# Segreti e configurazioni locali
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+.claude/settings.local.json
+
+# Dati di casa: mappe, registrazioni, dataset di teleoperazione (restano sulla macchina)
+privato/
+tmp/
+*.bag
+*.db3
+*.mcap
+
+# Pesi dei modelli (ognuno con la sua licenza: si scaricano, non si versionano)
+*.gguf
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Build e cache
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+build/
+install/
+log/
+.pio/
+cad/out/
+
+# Sistema ed editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

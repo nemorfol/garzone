@@ -1,0 +1,42 @@
+# Redmine locale del progetto (gestione attivita', acquisti, fasi). Solo su questa macchina: http://localhost:3080
+# Avvio:   docker compose -f docker/redmine/docker-compose.yml up -d
+# Segreti: docker/redmine/.env (mai in commit; modello in .env.example)
+# Backup:  bash docker/redmine/backup.sh
+name: airobot-redmine
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: redmine
+      POSTGRES_USER: redmine
+      POSTGRES_PASSWORD: ${REDMINE_DB_PASSWORD:?manca docker/redmine/.env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U redmine -d redmine"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redmine:
+    image: redmine:6
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3080:3000"
+    environment:
+      REDMINE_DB_POSTGRES: db
+      REDMINE_DB_DATABASE: redmine
+      REDMINE_DB_USERNAME: redmine
+      REDMINE_DB_PASSWORD: ${REDMINE_DB_PASSWORD}
+      REDMINE_SECRET_KEY_BASE: ${REDMINE_SECRET_KEY_BASE}
+    volumes:
+      - files:/usr/src/redmine/files
+
+volumes:
+  pgdata:
+  files:

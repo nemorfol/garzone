@@ -1,0 +1,61 @@
+{
+  "_": "Fonte UNICA delle regole meccaniche di regia. La leggono: .githooks/pre-commit (scripts/regia/pre_commit.sh), .githooks/commit-msg, l'hook Claude Code scripts/regia/hook_strumento.mjs e scripts/regia/instrada.mjs. Doc: docs/REGIA.md. Regola nuova o regex cambiata: prima il caso in test/unit/regiaRegole.test.mjs.",
+
+  "commit": {
+    "titolo_max": 100,
+    "percorsi_vietati": [],
+    "prefissi_vietati": ["tmp/", "privato/"],
+    "guardie_per_percorso": [
+      { "se": ".", "guardie": ["segreti"] },
+      { "se": "\\.md$", "guardie": ["links"] },
+      { "se": "^(scripts/regia/|scripts/qa/|test/unit/regia)", "guardie": ["regia"] }
+    ]
+  },
+
+  "comandi": [
+    { "id": "push-forzato", "esito": "nega", "re": "git\\s+(-C\\s+\\S+\\s+)?push\\b.*(--force|\\s-f\\b|--force-with-lease)",
+      "motivo": "Push forzato vietato: il repository e' pubblico." },
+    { "id": "commit-tutto", "esito": "nega", "re": "git\\s+(-C\\s+\\S+\\s+)?commit\\b[^|;&]*\\s-[a-zA-Z]*a[a-zA-Z]*\\b|git\\s+add\\s+(-A|--all|\\.)(\\s|$)",
+      "motivo": "Mai `git commit -a` / `git add -A` / `git add .`: in un repo pubblico finiscono dentro segreti e dati di casa. Usare `git add <file espliciti>`." },
+    { "id": "salta-hook", "esito": "nega", "re": "git\\s+[^|;&]*(--no-verify|\\s-n\\s+-m)",
+      "motivo": "Gli hook non si saltano: se una guardia e' rossa, si corregge." },
+    { "id": "push", "esito": "chiedi", "re": "git\\s+(-C\\s+\\S+\\s+)?push\\b",
+      "motivo": "Il push pubblica su GitHub: serve l'OK dell'utente." },
+    { "id": "github-repo", "esito": "chiedi", "re": "gh\\s+(repo\\s+(create|edit|delete|rename|archive)|release\\s+(create|delete))",
+      "motivo": "Creazione o modifica del repository/release su GitHub: serve l'OK dell'utente." },
+    { "id": "reset-distruttivo", "esito": "chiedi", "re": "git\\s+(reset\\s+--hard|clean\\s+-[a-zA-Z]*f|checkout\\s+--\\s|restore\\s+(?!--staged))",
+      "motivo": "Comando git che scarta lavoro non committato: serve conferma." },
+    { "id": "flash-robot", "esito": "chiedi", "re": "(\\bpio\\s+run\\b.*(-t|--target)\\s+upload|idf\\.py\\b.*\\bflash\\b|arduino-cli\\s+upload|\\besptool(\\.py)?\\b.*\\bwrite_flash\\b|\\bst-flash\\b|\\bdfu-util\\b)",
+      "motivo": "Scrittura del firmware su un microcontrollore: linea rossa, serve l'OK dell'utente." },
+    { "id": "moto-reale", "esito": "chiedi", "re": "\\bROBOT=reale\\b",
+      "motivo": "Comando rivolto al robot vero (ROBOT=reale): linea rossa, serve l'OK dell'utente con il fungo d'emergenza a portata di mano." },
+    { "id": "volumi-docker", "esito": "chiedi", "re": "(docker(\\s+|-)compose\\b.*\\bdown\\b.*(\\s-v\\b|--volumes)|docker\\s+volume\\s+(rm|prune)|docker\\s+system\\s+prune)",
+      "motivo": "Cancella volumi Docker (dati di Redmine): serve conferma." }
+  ],
+
+  "file_protetti": [
+    { "re": "^(firmware/sicurezza/|config/limiti/)", "esito": "chiedi", "motivo": "Sicurezza del robot (arresto, limiti di forza e velocita'): linea rossa, serve conferma." },
+    { "re": "(^|/)\\.env(\\.(?!example$)[^/]+)?$", "esito": "chiedi", "motivo": "File di segreti: serve conferma (e non va mai in commit)." },
+    { "re": "^(scripts/regia/regole\\.json|\\.githooks/|\\.claude/settings\\.json$|CLAUDE\\.md$|docs/ROUTING\\.md$|LICENSE$|LICENSES/)", "esito": "solo_regia", "motivo": "File di governo: li modifica solo la sessione di regia, non una lane." }
+  ],
+
+  "lane": {
+    "comandi_vietati": [
+      { "re": "git\\s+(-C\\s+\\S+\\s+)?(add|commit|push|merge|rebase|stash|reset|checkout|switch)\\b", "motivo": "Le lane non toccano git: committa la regia dopo il verificatore." },
+      { "re": "grep\\s+-[a-zA-Z]*r[a-zA-Z]*\\s+[^|]*\\s\\.(\\s|$)", "motivo": "Niente `grep -r .` dalla radice: usare Grep o `git grep` su cartelle precise." },
+      { "re": "(\\bpio\\s+run\\b.*upload|idf\\.py\\b.*\\bflash\\b|arduino-cli\\s+upload|\\besptool|\\bst-flash\\b|\\bdfu-util\\b|\\bROBOT=reale\\b)", "motivo": "Le lane non scrivono firmware e non muovono il robot vero: resta alla sessione di regia con l'OK dell'utente." },
+      { "re": "docker(\\s+|-)compose\\b.*\\b(up|down|restart|rm)\\b|docker\\s+(rm|volume|system)\\b", "motivo": "Le lane non avviano ne' fermano servizi Docker." },
+      { "re": "\\bgh\\s+(repo|release|pr|issue)\\b", "motivo": "Le lane non scrivono su GitHub." }
+    ]
+  },
+
+  "routing": [
+    { "id": "linea-rossa", "se_percorso": "^(firmware/sicurezza/|config/limiti/)", "se_azione": "flash-robot|moto-reale|push|pubblica", "chi": "sessione", "modello": null, "nota": "Solo la sessione di regia, con OK dell'utente. Mai in una lane." },
+    { "id": "governo", "se_percorso": "^(scripts/regia/|\\.githooks/|\\.claude/|CLAUDE\\.md$|docs/ROUTING\\.md$|LICENSE$|LICENSES/)", "chi": "sessione", "modello": null, "nota": "File di governo: sessione di regia." },
+    { "id": "nucleo", "se_percorso": "^(firmware/|ros/src/[^/]*_control/|cervello/validatore/|config/skill\\.json$)", "chi": "lane", "modello": "opus", "nota": "Nucleo (firmware, controllo, validatore delle skill): disegno Fable, implementazione Opus." },
+    { "id": "con-contratto", "richiede_test": true, "chi": "lane", "modello": "haiku", "nota": "Esiste un test che fa da contratto: Haiku o LOCAL, un modulo per lane." },
+    { "id": "senza-contratto", "chi": "lane", "modello": "opus", "nota": "Nessun test-contratto: serve giudizio, modello grande (oppure prima si scrive il test)." }
+  ],
+
+  "tetti": { "totale": 1, "haiku": 1, "opus": 1, "sonnet": 1, "fable": 1, "contesto_haiku_k": 100 }
+}

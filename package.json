@@ -1,0 +1,14 @@
+{
+  "name": "garzone",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Robot domestico di assistenza, non umanoide, con modelli AI locali",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/unit/",
+    "guardie": "node scripts/qa/guardie.mjs tutte",
+    "instrada": "node scripts/regia/instrada.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

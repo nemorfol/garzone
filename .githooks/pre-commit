@@ -1,0 +1,3 @@
+#!/bin/sh
+# Vedi scripts/regia/pre_commit.sh (regole in scripts/regia/regole.json).
+exec bash scripts/regia/pre_commit.sh

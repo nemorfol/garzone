@@ -1,0 +1,3 @@
+#!/bin/sh
+# Titolo del commit entro commit.titolo_max (scripts/regia/regole.json).
+exec node scripts/regia/regole_cli.mjs titolo < "$1"
